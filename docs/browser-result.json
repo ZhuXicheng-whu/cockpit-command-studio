@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "desktop": "1440×1000",
+  "mobile": "390×844",
+  "pageErrors": [],
+  "checks": [
+    "single/composite/reorder",
+    "JSON clipboard/download",
+    "invalid state blocks export",
+    "explicit parking brake",
+    "candidate opt-in",
+    "profile seats",
+    "all action forms",
+    "library pagination/search/import",
+    "mobile no overflow"
+  ]
+}

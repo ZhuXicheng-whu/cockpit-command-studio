@@ -1,0 +1,192 @@
+{
+  "checked_on": "2026-11-28",
+  "scope": "命令展示网页；不覆盖既有训练集与测试集",
+  "sources": [
+    {
+      "file": "工具定义依据.json",
+      "sha256": "b62b0dcfc47d75ab4a33eccae6ca824723506fea37a7f4e5db15bc7a9294c315"
+    },
+    {
+      "file": "状态加控制命令.jsonl",
+      "sha256": "c145417107468d785de5aac40a7e75caa5344e6bd65b1cff624eaf21b6e2fd80"
+    },
+    {
+      "file": "可控部件动作清单.csv",
+      "sha256": "2d21a3b1502fc61cb6490b7799ccf332f9bc50192f3b14ba5efc31b1d8890c8e"
+    }
+  ],
+  "counts": {
+    "modules": 26,
+    "action_options": 89,
+    "unique_tools": 83,
+    "examples": 5502,
+    "candidate_action_options": 1
+  },
+  "checks": {
+    "core_tests_passed": 12,
+    "schema": {
+      "checked": 456,
+      "candidate_skipped": 15,
+      "failures": []
+    },
+    "browser": {
+      "passed": true,
+      "desktop": "1440×1000",
+      "mobile": "390×844",
+      "pageErrors": [],
+      "checks": [
+        "single/composite/reorder",
+        "JSON clipboard/download",
+        "invalid state blocks export",
+        "explicit parking brake",
+        "candidate opt-in",
+        "profile seats",
+        "all action forms",
+        "library pagination/search/import",
+        "mobile no overflow"
+      ]
+    }
+  },
+  "transformations": [
+    "复用已有示例ID及完整状态、工具调用；未改写安全标签",
+    "按工具参数生成表单字段，并展开座椅轴和雨刮模式",
+    "座位列表按4/5/6座配置过滤；参数内嵌座位同样检查",
+    "驻车制动字段独立指定，不从P挡自动推断",
+    "旋转轴作为候选，主动启用后输出候选标记",
+    "示例载入保留原始调用，表单仅添加新动作"
+  ],
+  "limitations": [
+    "不是新增审核安全训练数据",
+    "非实车执行、历史重放或实车安全验证",
+    "Schema检查仅覆盖456个默认模板/配置/目标调用；15个旋转候选排除",
+    "页面没有完整执行反馈、碰撞/联动效果验证或全局安全标签",
+    "复杂JSON参数编辑只有基本结构校验，需按目标接口复核"
+  ],
+  "deployment": {
+    "github_url": "https://github.com/ZhuXicheng-whu/cockpit-command-studio",
+    "vercel_url": null,
+    "status": "浏览器已确认私有仓库归属并用于上传；工具连接访问404；Vercel尚未部署"
+  },
+  "artifacts": [
+    {
+      "path": ".gitignore",
+      "bytes": 73,
+      "sha256": "0886ae45da87e04e727e27aca77b0743be92898455d1ebbc0b8ab59eddc5659f"
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 11904,
+      "sha256": "cf9cb78149e8a130bd990f674a06bc621a09ebb6518dc3228a5606caee4e770b"
+    },
+    {
+      "path": "dist/config/actions.json",
+      "bytes": 71384,
+      "sha256": "a91ca94756ac189a09925ab57ee9e0ae93cd5551760effcbe0ff0b6c554e6e83"
+    },
+    {
+      "path": "dist/config/modules.json",
+      "bytes": 4778,
+      "sha256": "2646f62c8ad7e507f71de32ece5fdfbc42101ebaa9e224091b5846de274eed0b"
+    },
+    {
+      "path": "dist/config/states.json",
+      "bytes": 1072,
+      "sha256": "1b7833367a81efeec09c82e99c0cc6a719d272a991cd3e07a005d978fa64d5ac"
+    },
+    {
+      "path": "dist/config/vehicle-profiles.json",
+      "bytes": 915,
+      "sha256": "50b1790d18c4abb019a59713d492e07cc4602d9089048767dd976c22c73af9fc"
+    },
+    {
+      "path": "dist/core.js",
+      "bytes": 7581,
+      "sha256": "1740bb5cecca845cccccdf9599e067102d8d499947335a2b986f768a8b7e652e"
+    },
+    {
+      "path": "dist/data/examples.json",
+      "bytes": 6959058,
+      "sha256": "17c0f48e84a4534bb232c032b7c569b23af68ed83e2326535d3d7910ee1404e5"
+    },
+    {
+      "path": "dist/data/summary.json",
+      "bytes": 194,
+      "sha256": "06cce14b38873eca5052f45420b27cfef9d13fc3beeab97f83000bec039ff04e"
+    },
+    {
+      "path": "dist/favicon.svg",
+      "bytes": 201,
+      "sha256": "180bb6e62ec4c30e0d64b77b8109008140a9a4dcb538208552c871b734c9bd17"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 5871,
+      "sha256": "4815560037952ad7842314d93bd6ef5cd0390793195abe6720d27a77e0f62564"
+    },
+    {
+      "path": "dist/style.css",
+      "bytes": 10054,
+      "sha256": "1bccc799f972802c4a86249e90642578e491520ec0e28580d86fe66b2f5d29a0"
+    },
+    {
+      "path": "docs/browser-result.json",
+      "bytes": 372,
+      "sha256": "983ccd0fe0864c304e6fcd2186ce9c1b9c5a65b215c2bec6186b57f39f7b17fe"
+    },
+    {
+      "path": "docs/schema-result.json",
+      "bytes": 69,
+      "sha256": "868101d27822ca68c1b4fb4f5b4d6cacd781e5e2c0a239a8901620d5150bf8dd"
+    },
+    {
+      "path": "docs/可控部件说明.md",
+      "bytes": 2222,
+      "sha256": "6e94809059111429cb71a4afad71a22ff10087067517a9ad473291cb448ee6fd"
+    },
+    {
+      "path": "package.json",
+      "bytes": 384,
+      "sha256": "c4dad57103b92248aa4d2d15406fd144fb07ff69909c40ea37f260ff257813e1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5497,
+      "sha256": "e3788105316693ea1477ba889c289a24433339ff16b932ca2df2ecb65118959c"
+    },
+    {
+      "path": "scripts/server.mjs",
+      "bytes": 1650,
+      "sha256": "4665267b12c9117feb084a4e66321420b7e4a9dda76f39b0da3128d2f5a15308"
+    },
+    {
+      "path": "scripts/verify-static.mjs",
+      "bytes": 1160,
+      "sha256": "5c7b682c4b5b9e490dffdcf363ec098bc6e1273cc0ed57dd1fe3388b22104d47"
+    },
+    {
+      "path": "tests/core.test.mjs",
+      "bytes": 4004,
+      "sha256": "3e8ddea09e378776dd8251d98b2e415c0d033571a0423bb1b5703d6c96ad223d"
+    },
+    {
+      "path": "tests/tool-schema.json",
+      "bytes": 89939,
+      "sha256": "a69184a8e3b24db35e79ed00af64338d3251c0f18ff14a5828db8adbc93e1d19"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 330,
+      "sha256": "da2a0330f4da1ccc03a014cc5a8c5809917702e7dbd9c22f3d49b2c1fc0689c5"
+    },
+    {
+      "path": "启动网页.cmd",
+      "bytes": 556,
+      "sha256": "d61de1fc8ea7f6184623b94b1c3d4493b33b44453f6a8b7f1eb4fce42672c211"
+    },
+    {
+      "path": "项目续接说明.md",
+      "bytes": 3869,
+      "sha256": "e806d89521552e73776dadb8f6549acad4b5096c2454b6301861b25c70c4a7ab"
+    }
+  ]
+}
