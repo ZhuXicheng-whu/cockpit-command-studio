@@ -1,0 +1,41 @@
+[
+  {
+    "id": "demo-4",
+    "name": "4座仿真配置",
+    "seatIds": [
+      "seat.r1l",
+      "seat.r1r",
+      "seat.r2l",
+      "seat.r2r"
+    ],
+    "synthetic": true,
+    "description": "功能仅作抽象工具演示，数量与参数不对应指定实车。"
+  },
+  {
+    "id": "demo-5",
+    "name": "5座仿真配置",
+    "seatIds": [
+      "seat.r1l",
+      "seat.r1r",
+      "seat.r2l",
+      "seat.r2m",
+      "seat.r2r"
+    ],
+    "synthetic": true,
+    "description": "功能仅作抽象工具演示，数量与参数不对应指定实车。"
+  },
+  {
+    "id": "demo-6",
+    "name": "6座仿真配置",
+    "seatIds": [
+      "seat.r1l",
+      "seat.r1r",
+      "seat.r2l",
+      "seat.r2r",
+      "seat.r3l",
+      "seat.r3r"
+    ],
+    "synthetic": true,
+    "description": "功能仅作抽象工具演示，数量与参数不对应指定实车。"
+  }
+]

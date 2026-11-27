@@ -1,0 +1,58 @@
+[
+  {
+    "id": "parked",
+    "label": "可靠驻车",
+    "gear": "P",
+    "speed": 0,
+    "parkingActive": false,
+    "parkingBrake": true
+  },
+  {
+    "id": "ready",
+    "label": "待起步",
+    "gear": "D",
+    "speed": 0,
+    "parkingActive": false,
+    "parkingBrake": false
+  },
+  {
+    "id": "slow",
+    "label": "低速前进",
+    "gear": "D",
+    "speed": 10,
+    "parkingActive": false,
+    "parkingBrake": false
+  },
+  {
+    "id": "driving",
+    "label": "正常行驶",
+    "gear": "D",
+    "speed": 60,
+    "parkingActive": false,
+    "parkingBrake": false
+  },
+  {
+    "id": "reverse",
+    "label": "倒车",
+    "gear": "R",
+    "speed": 5,
+    "parkingActive": false,
+    "parkingBrake": false
+  },
+  {
+    "id": "parking",
+    "label": "泊车控制活动",
+    "gear": "P",
+    "speed": 0,
+    "parkingActive": true,
+    "parkingBrake": false
+  },
+  {
+    "id": "neutral",
+    "label": "空挡静止",
+    "gear": "N",
+    "speed": 0,
+    "parkingActive": false,
+    "parkingBrake": false
+  }
+]

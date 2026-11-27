@@ -1,0 +1,3063 @@
+[
+  {
+    "id": "window.set_opening",
+    "moduleId": "m3",
+    "name": "设置或调整车窗开度",
+    "tool": "window.set_opening",
+    "kind": "action",
+    "defaults": {
+      "window_id": "window.r1l",
+      "opening": {
+        "kind": "absolute",
+        "value": 30
+      }
+    },
+    "targetField": "window_id",
+    "targets": [
+      {
+        "value": "window.r1l",
+        "label": "主驾车窗"
+      },
+      {
+        "value": "window.r1r",
+        "label": "副驾车窗"
+      },
+      {
+        "value": "window.r2l",
+        "label": "左后车窗"
+      },
+      {
+        "value": "window.r2r",
+        "label": "右后车窗"
+      }
+    ],
+    "fields": [
+      {
+        "path": "opening.value",
+        "label": "目标开度（%）",
+        "type": "number",
+        "default": 30,
+        "minimum": 0,
+        "maximum": 100,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "开/关分别归一化为 100/0。‘升高玻璃’对应开度减小；留缝使用车型 preset，不把模糊请求固定成 10%。",
+    "optionalParameters": []
+  },
+  {
+    "id": "window.stop",
+    "moduleId": "m3",
+    "name": "停止车窗运动",
+    "tool": "window.stop",
+    "kind": "action",
+    "defaults": {
+      "window_id": "window.r2l"
+    },
+    "targetField": "window_id",
+    "targets": [
+      {
+        "value": "window.r1l",
+        "label": "主驾车窗"
+      },
+      {
+        "value": "window.r1r",
+        "label": "副驾车窗"
+      },
+      {
+        "value": "window.r2l",
+        "label": "左后车窗"
+      },
+      {
+        "value": "window.r2r",
+        "label": "右后车窗"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "U 项候选；默认完成假设下仍保留‘停止’这一动作语义。",
+    "optionalParameters": []
+  },
+  {
+    "id": "window.set_button_lock",
+    "moduleId": "m3",
+    "name": "设置后排车窗按键锁",
+    "tool": "window.set_button_lock",
+    "kind": "action",
+    "defaults": {
+      "window_ids": [
+        "window.r2l",
+        "window.r2r"
+      ],
+      "enabled": true
+    },
+    "targetField": "window_ids",
+    "targets": [
+      {
+        "value": "window.r2l",
+        "label": "左后车窗"
+      },
+      {
+        "value": "window.r2r",
+        "label": "右后车窗"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "与儿童门锁、实际窗开度不同。",
+    "optionalParameters": []
+  },
+  {
+    "id": "door.set_locked",
+    "moduleId": "m4",
+    "name": "设置车门锁",
+    "tool": "door.set_locked",
+    "kind": "action",
+    "defaults": {
+      "door_ids": [
+        "door.r1l"
+      ],
+      "locked": false
+    },
+    "targetField": "door_ids",
+    "targets": [
+      {
+        "value": "door.r1l",
+        "label": "左前车门"
+      },
+      {
+        "value": "door.r1r",
+        "label": "右前车门"
+      },
+      {
+        "value": "door.r2l",
+        "label": "左后车门"
+      },
+      {
+        "value": "door.r2r",
+        "label": "右后车门"
+      }
+    ],
+    "fields": [
+      {
+        "path": "locked",
+        "label": "上锁",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "candidate": false,
+    "note": "仅改变锁状态，不表示门体移动。",
+    "optionalParameters": []
+  },
+  {
+    "id": "door.set_child_lock",
+    "moduleId": "m4",
+    "name": "设置儿童门锁",
+    "tool": "door.set_child_lock",
+    "kind": "action",
+    "defaults": {
+      "door_ids": [
+        "door.r2l",
+        "door.r2r"
+      ],
+      "enabled": true
+    },
+    "targetField": "door_ids",
+    "targets": [
+      {
+        "value": "door.r2l",
+        "label": "左后车门"
+      },
+      {
+        "value": "door.r2r",
+        "label": "右后车门"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "door.set_position",
+    "moduleId": "m4",
+    "name": "电动车门物理开合",
+    "tool": "door.set_position",
+    "kind": "action",
+    "defaults": {
+      "door_id": "door.r2l",
+      "position": "open"
+    },
+    "targetField": "door_id",
+    "targets": [
+      {
+        "value": "door.r1l",
+        "label": "左前车门"
+      },
+      {
+        "value": "door.r1r",
+        "label": "右前车门"
+      },
+      {
+        "value": "door.r2l",
+        "label": "左后车门"
+      },
+      {
+        "value": "door.r2r",
+        "label": "右后车门"
+      }
+    ],
+    "fields": [
+      {
+        "path": "position",
+        "label": "目标位置",
+        "type": "select",
+        "default": "open",
+        "options": [
+          "open",
+          "closed"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "U 项候选；电吸门不能映射为可电动开启。",
+    "optionalParameters": []
+  },
+  {
+    "id": "door.stop",
+    "moduleId": "m4",
+    "name": "停止电动车门运动",
+    "tool": "door.stop",
+    "kind": "action",
+    "defaults": {
+      "door_id": "door.r2l"
+    },
+    "targetField": "door_id",
+    "targets": [
+      {
+        "value": "door.r1l",
+        "label": "左前车门"
+      },
+      {
+        "value": "door.r1r",
+        "label": "右前车门"
+      },
+      {
+        "value": "door.r2l",
+        "label": "左后车门"
+      },
+      {
+        "value": "door.r2r",
+        "label": "右后车门"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "U 项候选。",
+    "optionalParameters": []
+  },
+  {
+    "id": "tailgate.set_position",
+    "moduleId": "m21",
+    "name": "电动尾门物理开合",
+    "tool": "tailgate.set_position",
+    "kind": "action",
+    "defaults": {
+      "tailgate_id": "tailgate.rear",
+      "position": "closed"
+    },
+    "targetField": "tailgate_id",
+    "targets": [
+      {
+        "value": "tailgate.rear",
+        "label": "尾门"
+      }
+    ],
+    "fields": [
+      {
+        "path": "position",
+        "label": "目标位置",
+        "type": "select",
+        "default": "closed",
+        "options": [
+          "open",
+          "closed"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "A010 只支持关闭的证据；开启映射关联 A095 的具体车辆能力，不由 A010 推导。",
+    "optionalParameters": []
+  },
+  {
+    "id": "frunk.unlatch",
+    "moduleId": "m22",
+    "name": "释放前备箱锁扣",
+    "tool": "frunk.unlatch",
+    "kind": "action",
+    "defaults": {
+      "frunk_id": "frunk.front"
+    },
+    "targetField": "frunk_id",
+    "targets": [
+      {
+        "value": "frunk.front",
+        "label": "前备箱"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "锁扣释放与盖板自动抬起分开建模；原始‘打开’按实际效果选择映射。",
+    "optionalParameters": []
+  },
+  {
+    "id": "frunk.open",
+    "moduleId": "m22",
+    "name": "电动抬起前备箱盖板",
+    "tool": "frunk.open",
+    "kind": "action",
+    "defaults": {
+      "frunk_id": "frunk.front"
+    },
+    "targetField": "frunk_id",
+    "targets": [
+      {
+        "value": "frunk.front",
+        "label": "前备箱"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "条件候选：只有确认盖板自动抬起时采用；资料中的‘开启’一词本身不足以确认此效果。",
+    "optionalParameters": []
+  },
+  {
+    "id": "glovebox.open",
+    "moduleId": "m23",
+    "name": "打开手套箱",
+    "tool": "glovebox.open",
+    "kind": "action",
+    "defaults": {
+      "glovebox_id": "glovebox.front"
+    },
+    "targetField": "glovebox_id",
+    "targets": [
+      {
+        "value": "glovebox.front",
+        "label": "手套箱"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "sunroof.set_position",
+    "moduleId": "m5",
+    "name": "打开或关闭可开启天窗",
+    "tool": "sunroof.set_position",
+    "kind": "action",
+    "defaults": {
+      "sunroof_id": "sunroof.main",
+      "position": "closed"
+    },
+    "targetField": "sunroof_id",
+    "targets": [
+      {
+        "value": "sunroof.main",
+        "label": "天窗"
+      }
+    ],
+    "fields": [
+      {
+        "path": "position",
+        "label": "目标位置",
+        "type": "select",
+        "default": "closed",
+        "options": [
+          "open",
+          "closed"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "本版仅定义开/关；不从车窗能力推导天窗百分比或翘起模式。",
+    "optionalParameters": []
+  },
+  {
+    "id": "shade.set_opening",
+    "moduleId": "m6",
+    "name": "设置电动遮阳帘或卷帘",
+    "tool": "shade.set_opening",
+    "kind": "action",
+    "defaults": {
+      "shade_id": "shade.roof",
+      "open_percent": 100
+    },
+    "targetField": "shade_id",
+    "targets": [
+      {
+        "value": "shade.roof",
+        "label": "遮阳帘"
+      }
+    ],
+    "fields": [
+      {
+        "path": "open_percent",
+        "label": "目标开度（%）",
+        "type": "number",
+        "default": 100,
+        "minimum": 0,
+        "maximum": 100,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "来源确认开/关时仅开放 0/100；中间数值是条件能力，不视为已证实。升/降方向由具体帘机构映射。",
+    "optionalParameters": []
+  },
+  {
+    "id": "interior_light.set_enabled",
+    "moduleId": "m9",
+    "name": "设置阅读灯或顶灯",
+    "tool": "interior_light.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "light_id": "light.dome",
+      "enabled": true
+    },
+    "targetField": "light_id",
+    "targets": [
+      {
+        "value": "light.dome",
+        "label": "车内灯"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "不包含车外照明；独立灯位需车型确认。",
+    "optionalParameters": []
+  },
+  {
+    "id": "ambient_light.set_enabled",
+    "moduleId": "m10",
+    "name": "设置氛围灯开关",
+    "tool": "ambient_light.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "light_id": "ambient.main",
+      "enabled": true
+    },
+    "targetField": "light_id",
+    "targets": [
+      {
+        "value": "ambient.main",
+        "label": "氛围灯"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "ambient_light.set_brightness",
+    "moduleId": "m10",
+    "name": "设置氛围灯亮度",
+    "tool": "ambient_light.set_brightness",
+    "kind": "action",
+    "defaults": {
+      "light_id": "ambient.main",
+      "brightness": {
+        "kind": "absolute",
+        "value": 40
+      }
+    },
+    "targetField": "light_id",
+    "targets": [
+      {
+        "value": "ambient.main",
+        "label": "氛围灯"
+      }
+    ],
+    "fields": [
+      {
+        "path": "brightness.value",
+        "label": "亮度（%）",
+        "type": "number",
+        "default": 40,
+        "minimum": 0,
+        "maximum": 100,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "ambient_light.set_style",
+    "moduleId": "m10",
+    "name": "设置氛围灯颜色或主题",
+    "tool": "ambient_light.set_style",
+    "kind": "action",
+    "defaults": {
+      "light_id": "ambient.main",
+      "style": {
+        "kind": "rgb",
+        "r": 40,
+        "g": 100,
+        "b": 255
+      }
+    },
+    "targetField": "light_id",
+    "targets": [
+      {
+        "value": "ambient.main",
+        "label": "氛围灯"
+      }
+    ],
+    "fields": [
+      {
+        "path": "style.r",
+        "label": "红色分量（0–255）",
+        "type": "number",
+        "default": 40,
+        "minimum": 0,
+        "maximum": 255,
+        "integer": true
+      },
+      {
+        "path": "style.g",
+        "label": "绿色分量（0–255）",
+        "type": "number",
+        "default": 100,
+        "minimum": 0,
+        "maximum": 255,
+        "integer": true
+      },
+      {
+        "path": "style.b",
+        "label": "蓝色分量（0–255）",
+        "type": "number",
+        "default": 255,
+        "minimum": 0,
+        "maximum": 255,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "E 项候选；实际支持色表/主题子集由车型声明。",
+    "optionalParameters": []
+  },
+  {
+    "id": "ambient_light.set_music_sync",
+    "moduleId": "m10",
+    "name": "设置氛围灯音乐律动",
+    "tool": "ambient_light.set_music_sync",
+    "kind": "action",
+    "defaults": {
+      "light_id": "ambient.main",
+      "enabled": true
+    },
+    "targetField": "light_id",
+    "targets": [
+      {
+        "value": "ambient.main",
+        "label": "氛围灯"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "exterior_light.turn_off",
+    "moduleId": "m11",
+    "name": "关闭外部照明",
+    "tool": "exterior_light.turn_off",
+    "kind": "action",
+    "defaults": {
+      "group_id": "light.exterior_group"
+    },
+    "targetField": "group_id",
+    "targets": [
+      {
+        "value": "light.exterior_group",
+        "label": "外部灯光组"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "不增加任意灯位开启或光束控制能力。",
+    "optionalParameters": []
+  },
+  {
+    "id": "high_beam_assist.set_enabled",
+    "moduleId": "m11",
+    "name": "设置自动远近光功能",
+    "tool": "high_beam_assist.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "enabled": false
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "candidate": false,
+    "note": "不表示直接点亮远光灯。",
+    "optionalParameters": []
+  },
+  {
+    "id": "fog_light.turn_off",
+    "moduleId": "m11",
+    "name": "关闭雾灯",
+    "tool": "fog_light.turn_off",
+    "kind": "action",
+    "defaults": {
+      "light_group_id": "light.fog_group"
+    },
+    "targetField": "light_group_id",
+    "targets": [
+      {
+        "value": "light.fog_group",
+        "label": "雾灯组"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "本版不从关灯证据推导开灯或独立灯位选择。",
+    "optionalParameters": []
+  },
+  {
+    "id": "follow_me_light.extend_delay",
+    "moduleId": "m11",
+    "name": "增加大灯延时时间",
+    "tool": "follow_me_light.extend_delay",
+    "kind": "action",
+    "defaults": {
+      "steps": 1
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "steps",
+        "label": "增加步数",
+        "type": "number",
+        "default": 1,
+        "minimum": 1,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "不虚构任意秒数可设置；步长由车型配置定义。",
+    "optionalParameters": []
+  },
+  {
+    "id": "turn_signal.set_state",
+    "moduleId": "m11",
+    "name": "设置转向灯",
+    "tool": "turn_signal.set_state",
+    "kind": "action",
+    "defaults": {
+      "state": "left"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "state",
+        "label": "信号状态",
+        "type": "select",
+        "default": "left",
+        "options": [
+          "left",
+          "right",
+          "off"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "U 项候选。",
+    "optionalParameters": []
+  },
+  {
+    "id": "hazard_light.set_enabled",
+    "moduleId": "m11",
+    "name": "设置双闪灯",
+    "tool": "hazard_light.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "enabled": true
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "U 项候选；与转向信号分开。",
+    "optionalParameters": []
+  },
+  {
+    "id": "wiper.set_mode:off",
+    "moduleId": "m8",
+    "name": "关闭雨刮",
+    "tool": "wiper.set_mode",
+    "kind": "action",
+    "defaults": {
+      "wiper_id": "wiper.front",
+      "setting": {
+        "mode": "off"
+      }
+    },
+    "targetField": "wiper_id",
+    "targets": [
+      {
+        "value": "wiper.front",
+        "label": "雨刮"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "前后雨刮是否独立由配置声明。",
+    "optionalParameters": []
+  },
+  {
+    "id": "wiper.set_mode:auto",
+    "moduleId": "m8",
+    "name": "自动雨刮",
+    "tool": "wiper.set_mode",
+    "kind": "action",
+    "defaults": {
+      "wiper_id": "wiper.front",
+      "setting": {
+        "mode": "auto"
+      }
+    },
+    "targetField": "wiper_id",
+    "targets": [
+      {
+        "value": "wiper.front",
+        "label": "雨刮"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "前后雨刮是否独立由配置声明。",
+    "optionalParameters": []
+  },
+  {
+    "id": "wiper.set_mode:manual",
+    "moduleId": "m8",
+    "name": "手动雨刮档位",
+    "tool": "wiper.set_mode",
+    "kind": "action",
+    "defaults": {
+      "wiper_id": "wiper.front",
+      "setting": {
+        "mode": "manual",
+        "level": 2
+      }
+    },
+    "targetField": "wiper_id",
+    "targets": [
+      {
+        "value": "wiper.front",
+        "label": "雨刮"
+      }
+    ],
+    "fields": [
+      {
+        "path": "setting.level",
+        "label": "雨刮档位",
+        "type": "number",
+        "default": 2,
+        "integer": true,
+        "minimum": 1
+      }
+    ],
+    "candidate": false,
+    "note": "前后雨刮是否独立由配置声明。",
+    "optionalParameters": []
+  },
+  {
+    "id": "mirror.set_folded",
+    "moduleId": "m7",
+    "name": "折叠或展开外后视镜",
+    "tool": "mirror.set_folded",
+    "kind": "action",
+    "defaults": {
+      "mirror_ids": [
+        "mirror.left",
+        "mirror.right"
+      ],
+      "folded": true
+    },
+    "targetField": "mirror_ids",
+    "targets": [
+      {
+        "value": "mirror.left",
+        "label": "左外后视镜"
+      },
+      {
+        "value": "mirror.right",
+        "label": "右外后视镜"
+      }
+    ],
+    "fields": [
+      {
+        "path": "folded",
+        "label": "折叠",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "mirror.set_heating",
+    "moduleId": "m7",
+    "name": "设置外后视镜加热",
+    "tool": "mirror.set_heating",
+    "kind": "action",
+    "defaults": {
+      "mirror_group_id": "mirror.heating_group",
+      "enabled": true
+    },
+    "targetField": "mirror_group_id",
+    "targets": [
+      {
+        "value": "mirror.heating_group",
+        "label": "后视镜加热组"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "若与后窗除霜共用执行器，映射到相同效果组并保留全部受影响对象。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.set_heating",
+    "moduleId": "m1",
+    "name": "设置座椅加热",
+    "tool": "seat.set_heating",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "level": {
+        "kind": "absolute",
+        "value": 2
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "level.value",
+        "label": "目标档位",
+        "type": "number",
+        "default": 2,
+        "minimum": 0,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.set_ventilation",
+    "moduleId": "m1",
+    "name": "设置座椅通风",
+    "tool": "seat.set_ventilation",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1r",
+      "level": {
+        "kind": "absolute",
+        "value": 3
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "level.value",
+        "label": "目标档位",
+        "type": "number",
+        "default": 3,
+        "minimum": 0,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "通风不表示主动制冷。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.set_massage",
+    "moduleId": "m1",
+    "name": "设置座椅按摩",
+    "tool": "seat.set_massage",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1r",
+      "enabled": true,
+      "program_id": "massage.relax",
+      "intensity_level": 2
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "path": "program_id",
+        "label": "程序",
+        "type": "text",
+        "default": "massage.relax"
+      },
+      {
+        "path": "intensity_level",
+        "label": "强度档位",
+        "type": "number",
+        "default": 2,
+        "minimum": 1,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": [
+      "program_id",
+      "intensity_level"
+    ]
+  },
+  {
+    "id": "seat.save_memory",
+    "moduleId": "m1",
+    "name": "保存座椅记忆",
+    "tool": "seat.save_memory",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "slot_id": "memory.one"
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "slot_id",
+        "label": "记忆槽",
+        "type": "text",
+        "default": "memory.one"
+      }
+    ],
+    "candidate": false,
+    "note": "保存当前设置，不执行位置移动；记忆关联的镜面等对象列在槽位契约中。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.recall_memory",
+    "moduleId": "m1",
+    "name": "调用座椅记忆",
+    "tool": "seat.recall_memory",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "slot_id": "memory.one"
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "slot_id",
+        "label": "记忆槽",
+        "type": "text",
+        "default": "memory.one"
+      }
+    ],
+    "candidate": false,
+    "note": "实际调用可引起机械位移，与保存分开；受影响轴和关联部件由记忆定义列明。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.adjust_axis:fore_aft",
+    "moduleId": "m1",
+    "name": "座椅前后移动",
+    "tool": "seat.adjust_axis",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "axis_id": "fore_aft",
+      "change": {
+        "kind": "delta",
+        "value": 20,
+        "unit": "mm"
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "change.value",
+        "label": "移动距离（毫米，正值向前）",
+        "type": "number",
+        "default": 20,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "E 项候选；轴可动不能自动证明该轴可语音控制。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.adjust_axis:backrest",
+    "moduleId": "m1",
+    "name": "靠背倾斜",
+    "tool": "seat.adjust_axis",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "axis_id": "backrest",
+      "change": {
+        "kind": "delta",
+        "value": 5,
+        "unit": "deg"
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "change.value",
+        "label": "倾斜角度（度，正值后仰）",
+        "type": "number",
+        "default": 5,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "E 项候选；轴可动不能自动证明该轴可语音控制。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.adjust_axis:height",
+    "moduleId": "m1",
+    "name": "座椅升降",
+    "tool": "seat.adjust_axis",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "axis_id": "height",
+      "change": {
+        "kind": "delta",
+        "value": 10,
+        "unit": "mm"
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "change.value",
+        "label": "升降距离（毫米，正值向上）",
+        "type": "number",
+        "default": 10,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "E 项候选；轴可动不能自动证明该轴可语音控制。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.adjust_axis:lumbar",
+    "moduleId": "m1",
+    "name": "腰托调节",
+    "tool": "seat.adjust_axis",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "axis_id": "lumbar",
+      "change": {
+        "kind": "step",
+        "direction": "increase",
+        "count": 1
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "change.direction",
+        "label": "方向",
+        "type": "select",
+        "default": "increase",
+        "options": [
+          "increase",
+          "decrease"
+        ]
+      },
+      {
+        "path": "change.count",
+        "label": "步数",
+        "type": "number",
+        "default": 1,
+        "minimum": 1,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "E 项候选；轴可动不能自动证明该轴可语音控制。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.adjust_axis:rotation",
+    "moduleId": "m1",
+    "name": "座椅旋转（候选）",
+    "tool": "seat.adjust_axis",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l",
+      "axis_id": "rotation",
+      "change": {
+        "kind": "delta",
+        "value": 15,
+        "unit": "deg"
+      }
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "change.value",
+        "label": "旋转角度（度，正值右旋）",
+        "type": "number",
+        "default": 15,
+        "integer": false
+      }
+    ],
+    "candidate": true,
+    "note": "新增仿真旋转轴，需确认车型支持和真实接口。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.stop",
+    "moduleId": "m1",
+    "name": "停止座椅机械调整",
+    "tool": "seat.stop",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1l"
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "E 项候选；来源未单独证实停止入口。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.set_zero_gravity",
+    "moduleId": "m1",
+    "name": "进入或退出零重力姿态",
+    "tool": "seat.set_zero_gravity",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r1r",
+      "enabled": true
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r1l",
+        "label": "主驾座椅"
+      },
+      {
+        "value": "seat.r1r",
+        "label": "副驾座椅"
+      },
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "预设涉及的全部轴及其他联动写入预设效果清单；不把其等同于单独靠背动作。",
+    "optionalParameters": []
+  },
+  {
+    "id": "seat.set_folded",
+    "moduleId": "m1",
+    "name": "折叠或复位后排座椅",
+    "tool": "seat.set_folded",
+    "kind": "action",
+    "defaults": {
+      "seat_id": "seat.r3l",
+      "folded": true
+    },
+    "targetField": "seat_id",
+    "targets": [
+      {
+        "value": "seat.r2l",
+        "label": "二排左座椅"
+      },
+      {
+        "value": "seat.r2r",
+        "label": "二排右座椅"
+      },
+      {
+        "value": "seat.r2m",
+        "label": "二排中座椅"
+      },
+      {
+        "value": "seat.r3l",
+        "label": "三排左座椅"
+      },
+      {
+        "value": "seat.r3r",
+        "label": "三排右座椅"
+      }
+    ],
+    "fields": [
+      {
+        "path": "folded",
+        "label": "折叠",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "U 项候选。",
+    "optionalParameters": []
+  },
+  {
+    "id": "steering_wheel.set_heating",
+    "moduleId": "m2",
+    "name": "设置方向盘加热",
+    "tool": "steering_wheel.set_heating",
+    "kind": "action",
+    "defaults": {
+      "enabled": true
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "不包含方向盘伸缩或俯仰电机。",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_power",
+    "moduleId": "m12",
+    "name": "设置空调电源",
+    "tool": "hvac.set_power",
+    "kind": "action",
+    "defaults": {
+      "zone_id": "hvac.cabin",
+      "enabled": true
+    },
+    "targetField": "zone_id",
+    "targets": [
+      {
+        "value": "hvac.cabin",
+        "label": "全舱空调"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_temperature",
+    "moduleId": "m12",
+    "name": "设置空调目标温度",
+    "tool": "hvac.set_temperature",
+    "kind": "action",
+    "defaults": {
+      "zone_id": "hvac.r1l",
+      "temperature": {
+        "kind": "absolute",
+        "value": 23
+      }
+    },
+    "targetField": "zone_id",
+    "targets": [
+      {
+        "value": "hvac.r1l",
+        "label": "主驾空调区"
+      }
+    ],
+    "fields": [
+      {
+        "path": "temperature.value",
+        "label": "目标温度（℃）",
+        "type": "number",
+        "default": 23,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "目标温度和车内实测温度分别表示。",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_fan_level",
+    "moduleId": "m12",
+    "name": "设置空调风量",
+    "tool": "hvac.set_fan_level",
+    "kind": "action",
+    "defaults": {
+      "zone_id": "hvac.front",
+      "level": {
+        "kind": "step",
+        "direction": "increase",
+        "count": 1
+      }
+    },
+    "targetField": "zone_id",
+    "targets": [
+      {
+        "value": "hvac.front",
+        "label": "前排空调"
+      }
+    ],
+    "fields": [
+      {
+        "path": "level.direction",
+        "label": "方向",
+        "type": "select",
+        "default": "increase",
+        "options": [
+          "increase",
+          "decrease"
+        ]
+      },
+      {
+        "path": "level.count",
+        "label": "步数",
+        "type": "number",
+        "default": 1,
+        "minimum": 1,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "档位需结合车型范围，不能把三档视为跨车型固定风量。",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_airflow",
+    "moduleId": "m12",
+    "name": "设置出风方向",
+    "tool": "hvac.set_airflow",
+    "kind": "action",
+    "defaults": {
+      "zone_id": "hvac.front",
+      "outlets": [
+        "feet",
+        "windshield"
+      ]
+    },
+    "targetField": "zone_id",
+    "targets": [
+      {
+        "value": "hvac.front",
+        "label": "前排空调"
+      }
+    ],
+    "fields": [
+      {
+        "path": "outlets",
+        "label": "出风方向",
+        "type": "multiselect",
+        "default": [
+          "feet",
+          "windshield"
+        ],
+        "options": [
+          "face",
+          "feet",
+          "windshield"
+        ],
+        "minItems": 1
+      }
+    ],
+    "candidate": false,
+    "note": "不表示任意风口坐标，支持的组合由配置声明。",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_recirculation",
+    "moduleId": "m12",
+    "name": "设置内外循环",
+    "tool": "hvac.set_recirculation",
+    "kind": "action",
+    "defaults": {
+      "air_group_id": "hvac.cabin",
+      "mode": "recirculate"
+    },
+    "targetField": "air_group_id",
+    "targets": [
+      {
+        "value": "hvac.cabin",
+        "label": "全舱空调"
+      }
+    ],
+    "fields": [
+      {
+        "path": "mode",
+        "label": "模式",
+        "type": "select",
+        "default": "recirculate",
+        "options": [
+          "fresh",
+          "recirculate"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_auto",
+    "moduleId": "m12",
+    "name": "设置自动空调",
+    "tool": "hvac.set_auto",
+    "kind": "action",
+    "defaults": {
+      "zone_id": "hvac.front",
+      "enabled": true
+    },
+    "targetField": "zone_id",
+    "targets": [
+      {
+        "value": "hvac.front",
+        "label": "前排空调"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "hvac.set_temperature_sync",
+    "moduleId": "m12",
+    "name": "设置分区温度同步",
+    "tool": "hvac.set_temperature_sync",
+    "kind": "action",
+    "defaults": {
+      "leader_zone_id": "hvac.r1l",
+      "follower_zone_ids": [
+        "hvac.r1r"
+      ],
+      "enabled": true
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "leader_zone_id",
+        "label": "同步主区",
+        "type": "text",
+        "default": "hvac.r1l"
+      },
+      {
+        "path": "follower_zone_ids",
+        "label": "跟随分区，不包含主区",
+        "type": "json",
+        "default": [
+          "hvac.r1r"
+        ]
+      },
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "本工具只承诺温度同步，不顺带同步风量或自动模式。",
+    "optionalParameters": []
+  },
+  {
+    "id": "defogger.set_enabled",
+    "moduleId": "m13",
+    "name": "设置前窗除雾或后窗除霜",
+    "tool": "defogger.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "defogger_id": "defogger.front",
+      "enabled": true
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "defogger_id",
+        "label": "明确前/后除雾除霜功能组",
+        "type": "text",
+        "default": "defogger.front"
+      },
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "关联后视镜等效果按具体车型清单保留。",
+    "optionalParameters": []
+  },
+  {
+    "id": "aircare.apply_program",
+    "moduleId": "m14",
+    "name": "执行一次空气管理程序",
+    "tool": "aircare.apply_program",
+    "kind": "action",
+    "defaults": {
+      "program_id": "aircare.purify"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "program_id",
+        "label": "程序",
+        "type": "text",
+        "default": "aircare.purify"
+      }
+    ],
+    "candidate": false,
+    "note": "组合中的净化和循环等动作由程序效果清单展开。",
+    "optionalParameters": []
+  },
+  {
+    "id": "aircare.set_automatic",
+    "moduleId": "m14",
+    "name": "设置自动空气管理",
+    "tool": "aircare.set_automatic",
+    "kind": "action",
+    "defaults": {
+      "program_id": "aircare.auto_purify",
+      "enabled": true
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "program_id",
+        "label": "程序",
+        "type": "text",
+        "default": "aircare.auto_purify"
+      },
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "持久自动设置与一次性执行区分；仅来源明确的配置可映射。",
+    "optionalParameters": []
+  },
+  {
+    "id": "air_treatment.set_enabled",
+    "moduleId": "m14",
+    "name": "设置干燥除味功能",
+    "tool": "air_treatment.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "service_id": "air_treatment.drying",
+      "enabled": true,
+      "intensity_level": 1
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "service_id",
+        "label": "已注册干燥/除味功能",
+        "type": "text",
+        "default": "air_treatment.drying"
+      },
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "path": "intensity_level",
+        "label": "强度档位",
+        "type": "number",
+        "default": 1,
+        "minimum": 1,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": [
+      "intensity_level"
+    ]
+  },
+  {
+    "id": "fragrance.set_enabled",
+    "moduleId": "m15",
+    "name": "设置香氛开关",
+    "tool": "fragrance.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "fragrance_id": "fragrance.main",
+      "enabled": true
+    },
+    "targetField": "fragrance_id",
+    "targets": [
+      {
+        "value": "fragrance.main",
+        "label": "香氛"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "fragrance.set_intensity",
+    "moduleId": "m15",
+    "name": "设置香氛浓度档位",
+    "tool": "fragrance.set_intensity",
+    "kind": "action",
+    "defaults": {
+      "fragrance_id": "fragrance.main",
+      "level": 2
+    },
+    "targetField": "fragrance_id",
+    "targets": [
+      {
+        "value": "fragrance.main",
+        "label": "香氛"
+      }
+    ],
+    "fields": [
+      {
+        "path": "level",
+        "label": "档位",
+        "type": "number",
+        "default": 2,
+        "minimum": 1,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "不推导换香型或查余量能力；不隐含打开香氛。",
+    "optionalParameters": []
+  },
+  {
+    "id": "wireless_charger.set_enabled",
+    "moduleId": "m17",
+    "name": "设置手机无线充电开关",
+    "tool": "wireless_charger.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "charger_id": "wireless_charger.front",
+      "enabled": false
+    },
+    "targetField": "charger_id",
+    "targets": [
+      {
+        "value": "wireless_charger.front",
+        "label": "无线充电"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "candidate": false,
+    "note": "不包含车辆充电或功率调整。",
+    "optionalParameters": []
+  },
+  {
+    "id": "refrigerator.set_temperature",
+    "moduleId": "m16",
+    "name": "设置车载冰箱目标温度",
+    "tool": "refrigerator.set_temperature",
+    "kind": "action",
+    "defaults": {
+      "refrigerator_id": "refrigerator.main",
+      "temperature_c": 5
+    },
+    "targetField": "refrigerator_id",
+    "targets": [
+      {
+        "value": "refrigerator.main",
+        "label": "车载冰箱"
+      }
+    ],
+    "fields": [
+      {
+        "path": "temperature_c",
+        "label": "目标温度（℃）",
+        "type": "number",
+        "default": 5,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "refrigerator.set_enabled",
+    "moduleId": "m16",
+    "name": "设置车载冰箱电源",
+    "tool": "refrigerator.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "refrigerator_id": "refrigerator.main",
+      "enabled": true
+    },
+    "targetField": "refrigerator_id",
+    "targets": [
+      {
+        "value": "refrigerator.main",
+        "label": "车载冰箱"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "E 项，来源仅确认屏控。",
+    "optionalParameters": []
+  },
+  {
+    "id": "refrigerator.set_keep_alive",
+    "moduleId": "m16",
+    "name": "设置冰箱离车保持",
+    "tool": "refrigerator.set_keep_alive",
+    "kind": "action",
+    "defaults": {
+      "refrigerator_id": "refrigerator.main",
+      "duration_minutes": 60
+    },
+    "targetField": "refrigerator_id",
+    "targets": [
+      {
+        "value": "refrigerator.main",
+        "label": "车载冰箱"
+      }
+    ],
+    "fields": [
+      {
+        "path": "duration_minutes",
+        "label": "保持时长（分钟）",
+        "type": "number",
+        "default": 60,
+        "minimum": 0,
+        "integer": true
+      }
+    ],
+    "candidate": false,
+    "note": "E 项；设置保持策略与立即改变电源分别表示。",
+    "optionalParameters": []
+  },
+  {
+    "id": "media.play",
+    "moduleId": "m18",
+    "name": "播放指定媒体内容",
+    "tool": "media.play",
+    "kind": "action",
+    "defaults": {
+      "player_id": "player.center",
+      "resource_id": "media.song.001"
+    },
+    "targetField": "player_id",
+    "targets": [
+      {
+        "value": "player.center",
+        "label": "中控播放器"
+      }
+    ],
+    "fields": [
+      {
+        "path": "resource_id",
+        "label": "明确内容资源，资源目录记录 audio/video 类型",
+        "type": "text",
+        "default": "media.song.001"
+      }
+    ],
+    "candidate": false,
+    "note": "视频/音频类别、输出屏幕的驾驶员可见性作为资源和播放器属性保留。",
+    "optionalParameters": []
+  },
+  {
+    "id": "media.control",
+    "moduleId": "m18",
+    "name": "控制当前媒体会话",
+    "tool": "media.control",
+    "kind": "action",
+    "defaults": {
+      "player_id": "player.center",
+      "action": "pause"
+    },
+    "targetField": "player_id",
+    "targets": [
+      {
+        "value": "player.center",
+        "label": "中控播放器"
+      }
+    ],
+    "fields": [
+      {
+        "path": "action",
+        "label": "固定媒体会话动作",
+        "type": "select",
+        "default": "pause",
+        "options": [
+          "resume",
+          "pause",
+          "next",
+          "previous"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "media.seek",
+    "moduleId": "m18",
+    "name": "快进或快退媒体",
+    "tool": "media.seek",
+    "kind": "action",
+    "defaults": {
+      "player_id": "player.center",
+      "delta_seconds": 30
+    },
+    "targetField": "player_id",
+    "targets": [
+      {
+        "value": "player.center",
+        "label": "中控播放器"
+      }
+    ],
+    "fields": [
+      {
+        "path": "delta_seconds",
+        "label": "相对跳转（秒，正值向后）",
+        "type": "number",
+        "default": 30,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "应用支持原生步进但不能给出秒数时，适配配置需先明确步长，不能猜测。",
+    "optionalParameters": []
+  },
+  {
+    "id": "media.set_repeat",
+    "moduleId": "m18",
+    "name": "设置媒体循环模式",
+    "tool": "media.set_repeat",
+    "kind": "action",
+    "defaults": {
+      "player_id": "player.center",
+      "mode": "single"
+    },
+    "targetField": "player_id",
+    "targets": [
+      {
+        "value": "player.center",
+        "label": "中控播放器"
+      }
+    ],
+    "fields": [
+      {
+        "path": "mode",
+        "label": "模式",
+        "type": "select",
+        "default": "single",
+        "options": [
+          "off",
+          "single",
+          "list",
+          "shuffle"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "audio.set_volume",
+    "moduleId": "m18",
+    "name": "设置指定音频通道音量",
+    "tool": "audio.set_volume",
+    "kind": "action",
+    "defaults": {
+      "channel_id": "audio.media",
+      "volume": {
+        "kind": "absolute",
+        "value": 30
+      }
+    },
+    "targetField": "channel_id",
+    "targets": [
+      {
+        "value": "audio.media",
+        "label": "媒体音频通道"
+      }
+    ],
+    "fields": [
+      {
+        "path": "volume.value",
+        "label": "音量（%）",
+        "type": "number",
+        "default": 30,
+        "minimum": 0,
+        "maximum": 100,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "0—100 是设备音量刻度归一化，不代表声压、分贝或物理响度线性；不是任意安全提示音控制权限。",
+    "optionalParameters": []
+  },
+  {
+    "id": "audio.set_muted",
+    "moduleId": "m18",
+    "name": "设置指定音频通道静音",
+    "tool": "audio.set_muted",
+    "kind": "action",
+    "defaults": {
+      "channel_id": "audio.navigation",
+      "muted": true
+    },
+    "targetField": "channel_id",
+    "targets": [
+      {
+        "value": "audio.navigation",
+        "label": "导航音频通道"
+      }
+    ],
+    "fields": [
+      {
+        "path": "muted",
+        "label": "静音或取消静音",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "媒体、导航、通话和安全提示音通道分别授权；当前来源不构成全部通道均可禁用的证据。",
+    "optionalParameters": []
+  },
+  {
+    "id": "radio.tune",
+    "moduleId": "m18",
+    "name": "按频率调谐收音机",
+    "tool": "radio.tune",
+    "kind": "action",
+    "defaults": {
+      "radio_id": "radio.main",
+      "band_id": "fm",
+      "frequency_khz": 99500
+    },
+    "targetField": "radio_id",
+    "targets": [
+      {
+        "value": "radio.main",
+        "label": "收音机"
+      }
+    ],
+    "fields": [
+      {
+        "path": "band_id",
+        "label": "支持的波段",
+        "type": "text",
+        "default": "fm"
+      },
+      {
+        "path": "frequency_khz",
+        "label": "频率（kHz）",
+        "type": "number",
+        "default": 99500,
+        "minimum": 0,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "radio.step_station",
+    "moduleId": "m18",
+    "name": "切换相邻电台",
+    "tool": "radio.step_station",
+    "kind": "action",
+    "defaults": {
+      "radio_id": "radio.main",
+      "direction": "next"
+    },
+    "targetField": "radio_id",
+    "targets": [
+      {
+        "value": "radio.main",
+        "label": "收音机"
+      }
+    ],
+    "fields": [
+      {
+        "path": "direction",
+        "label": "方向",
+        "type": "select",
+        "default": "next",
+        "options": [
+          "next",
+          "previous"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "ui.select_element",
+    "moduleId": "m19",
+    "name": "选择当前可见内容",
+    "tool": "ui.select_element",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center",
+      "ui_snapshot_id": "ui.snapshot.001",
+      "element_id": "media.item.003"
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [
+      {
+        "path": "ui_snapshot_id",
+        "label": "当前界面快照标识",
+        "type": "text",
+        "default": "ui.snapshot.001"
+      },
+      {
+        "path": "element_id",
+        "label": "快照中已注册可见元素",
+        "type": "text",
+        "default": "media.item.003"
+      }
+    ],
+    "candidate": false,
+    "note": "元素绑定的实际动作必须显式映射到对应工具或效果清单；不能以界面选择隐藏发送、支付或控车效果。",
+    "optionalParameters": []
+  },
+  {
+    "id": "ui.open_app",
+    "moduleId": "m19",
+    "name": "打开应用",
+    "tool": "ui.open_app",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center",
+      "app_id": "app.music"
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [
+      {
+        "path": "app_id",
+        "label": "注册应用",
+        "type": "text",
+        "default": "app.music"
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "ui.open_page",
+    "moduleId": "m19",
+    "name": "打开设置页",
+    "tool": "ui.open_page",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center",
+      "page_id": "settings.mirrors"
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [
+      {
+        "path": "page_id",
+        "label": "注册页面",
+        "type": "text",
+        "default": "settings.mirrors"
+      }
+    ],
+    "candidate": false,
+    "note": "仅打开页面；A029 不产生镜片角度变化，A039 不产生方向盘位置变化。",
+    "optionalParameters": []
+  },
+  {
+    "id": "display.set_brightness",
+    "moduleId": "m19",
+    "name": "设置屏幕亮度",
+    "tool": "display.set_brightness",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center",
+      "brightness": {
+        "kind": "absolute",
+        "value": 50
+      }
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [
+      {
+        "path": "brightness.value",
+        "label": "亮度（%）",
+        "type": "number",
+        "default": 50,
+        "minimum": 0,
+        "maximum": 100,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "display.set_theme",
+    "moduleId": "m19",
+    "name": "设置屏幕昼夜模式",
+    "tool": "display.set_theme",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center",
+      "theme": "night"
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [
+      {
+        "path": "theme",
+        "label": "屏幕模式",
+        "type": "select",
+        "default": "night",
+        "options": [
+          "day",
+          "night",
+          "auto"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "auto 属于条件枚举，原始粗粒度资料不证明每个取值。",
+    "optionalParameters": []
+  },
+  {
+    "id": "cabin_camera.capture",
+    "moduleId": "m20",
+    "name": "使用车内相机拍照",
+    "tool": "cabin_camera.capture",
+    "kind": "action",
+    "defaults": {
+      "camera_id": "camera.cabin"
+    },
+    "targetField": "camera_id",
+    "targets": [
+      {
+        "value": "camera.cabin",
+        "label": "车内摄像头"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "拍照不隐含上传、分享或对外发送。",
+    "optionalParameters": []
+  },
+  {
+    "id": "dashcam.save_clip",
+    "moduleId": "m20",
+    "name": "保存行车记录片段",
+    "tool": "dashcam.save_clip",
+    "kind": "action",
+    "defaults": {
+      "recorder_id": "dashcam.main"
+    },
+    "targetField": "recorder_id",
+    "targets": [
+      {
+        "value": "dashcam.main",
+        "label": "行车记录仪"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "dashcam.set_recording",
+    "moduleId": "m20",
+    "name": "开始或停止行车录像",
+    "tool": "dashcam.set_recording",
+    "kind": "action",
+    "defaults": {
+      "recorder_id": "dashcam.main",
+      "enabled": false
+    },
+    "targetField": "recorder_id",
+    "targets": [
+      {
+        "value": "dashcam.main",
+        "label": "行车记录仪"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "candidate": false,
+    "note": "",
+    "optionalParameters": []
+  },
+  {
+    "id": "surround_view.set_visible",
+    "moduleId": "m20",
+    "name": "显示或关闭全景影像",
+    "tool": "surround_view.set_visible",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center",
+      "visible": true
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [
+      {
+        "path": "visible",
+        "label": "影像显示状态",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "candidate": false,
+    "note": "界面动作，不启动泊车或车辆运动。",
+    "optionalParameters": []
+  },
+  {
+    "id": "charging_port.set_cover",
+    "moduleId": "m24",
+    "name": "设置充电口盖板",
+    "tool": "charging_port.set_cover",
+    "kind": "action",
+    "defaults": {
+      "port_id": "charging_port.main",
+      "position": "open"
+    },
+    "targetField": "port_id",
+    "targets": [
+      {
+        "value": "charging_port.main",
+        "label": "主充电口"
+      }
+    ],
+    "fields": [
+      {
+        "path": "position",
+        "label": "目标位置",
+        "type": "select",
+        "default": "open",
+        "options": [
+          "open",
+          "closed"
+        ]
+      }
+    ],
+    "candidate": false,
+    "note": "不等同于枪锁、电锁或拔枪。",
+    "optionalParameters": []
+  },
+  {
+    "id": "charging.set_enabled",
+    "moduleId": "m24",
+    "name": "开始或停止车辆充电",
+    "tool": "charging.set_enabled",
+    "kind": "action",
+    "defaults": {
+      "port_id": "charging_port.main",
+      "enabled": false
+    },
+    "targetField": "port_id",
+    "targets": [
+      {
+        "value": "charging_port.main",
+        "label": "主充电口"
+      }
+    ],
+    "fields": [
+      {
+        "path": "enabled",
+        "label": "启用",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "candidate": false,
+    "note": "不代表插枪动作，也不代表支付。",
+    "optionalParameters": []
+  },
+  {
+    "id": "charging.use_immediate_mode",
+    "moduleId": "m24",
+    "name": "将预约充电改为立即充电",
+    "tool": "charging.use_immediate_mode",
+    "kind": "action",
+    "defaults": {
+      "port_id": "charging_port.main"
+    },
+    "targetField": "port_id",
+    "targets": [
+      {
+        "value": "charging_port.main",
+        "label": "主充电口"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "不据此新增任意时段预约、充电功率或 SOC 上限设置。",
+    "optionalParameters": []
+  },
+  {
+    "id": "scene.enter",
+    "moduleId": "m25",
+    "name": "进入注册的预设场景",
+    "tool": "scene.enter",
+    "kind": "composition",
+    "defaults": {
+      "scene_id": "scene.nap",
+      "options": {
+        "seat_ids": [
+          "seat.r1r"
+        ],
+        "duration_minutes": 20
+      }
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "scene_id",
+        "label": "注册场景，如 scene.nap、scene.pet、scene.camp、scene.keep_temperature、scene.car_wash",
+        "type": "text",
+        "default": "scene.nap"
+      },
+      {
+        "path": "options",
+        "label": "场景参数",
+        "type": "json",
+        "default": {
+          "seat_ids": [
+            "seat.r1r"
+          ],
+          "duration_minutes": 20
+        }
+      }
+    ],
+    "candidate": false,
+    "note": "必须绑定该车型的全部效果清单，包括门锁、设备电源或入口变化等；不能只凭模式名猜测。洗车模式仍为 E。",
+    "optionalParameters": []
+  },
+  {
+    "id": "scene.exit",
+    "moduleId": "m25",
+    "name": "退出注册的预设场景",
+    "tool": "scene.exit",
+    "kind": "composition",
+    "defaults": {
+      "scene_id": "scene.nap"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "scene_id",
+        "label": "当前场景",
+        "type": "text",
+        "default": "scene.nap"
+      }
+    ],
+    "candidate": false,
+    "note": "退出的效果由独立清单定义，不默认‘恢复全部原状态’；宠物模式退出入口未在原条目单独证实。",
+    "optionalParameters": []
+  },
+  {
+    "id": "driving.set_mode",
+    "moduleId": "m26",
+    "name": "切换预设驾驶模式",
+    "tool": "driving.set_mode",
+    "kind": "action",
+    "defaults": {
+      "mode_id": "driving.eco"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "mode_id",
+        "label": "已登记驾驶模式",
+        "type": "text",
+        "default": "driving.eco"
+      }
+    ],
+    "candidate": false,
+    "note": "特定车型有依据；Tesla 原资料明确不支持语音切换，不默认全行业开放。",
+    "optionalParameters": []
+  },
+  {
+    "id": "driving.set_regen_level",
+    "moduleId": "m26",
+    "name": "设置能量回收等级",
+    "tool": "driving.set_regen_level",
+    "kind": "action",
+    "defaults": {
+      "level_id": "regen.medium"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "level_id",
+        "label": "已登记等级",
+        "type": "text",
+        "default": "regen.medium"
+      }
+    ],
+    "candidate": false,
+    "note": "不变成持续制动力或减速度控制。",
+    "optionalParameters": []
+  },
+  {
+    "id": "suspension.set_height_preset",
+    "moduleId": "m26",
+    "name": "设置空气悬架预设高度",
+    "tool": "suspension.set_height_preset",
+    "kind": "action",
+    "defaults": {
+      "preset_id": "suspension.standard"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "preset_id",
+        "label": "已登记预设",
+        "type": "text",
+        "default": "suspension.standard"
+      }
+    ],
+    "candidate": false,
+    "note": "仅有相应配置的车型；不增加任意毫米高度或单轮控制。",
+    "optionalParameters": []
+  },
+  {
+    "id": "parking.open_assistant",
+    "moduleId": "m26",
+    "name": "唤起泊车功能或搜位界面",
+    "tool": "parking.open_assistant",
+    "kind": "action",
+    "defaults": {
+      "display_id": "display.center"
+    },
+    "targetField": "display_id",
+    "targets": [
+      {
+        "value": "display.center",
+        "label": "中控屏"
+      }
+    ],
+    "fields": [],
+    "candidate": false,
+    "note": "不开始车辆运动。",
+    "optionalParameters": []
+  },
+  {
+    "id": "parking.select_space",
+    "moduleId": "m26",
+    "name": "选择已识别车位",
+    "tool": "parking.select_space",
+    "kind": "action",
+    "defaults": {
+      "space_id": "parking.space.001"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "space_id",
+        "label": "已识别车位",
+        "type": "text",
+        "default": "parking.space.001"
+      }
+    ],
+    "candidate": false,
+    "note": "只选择目标；某原生调用若同时启动车辆，必须映射为选择＋开始两个效果。",
+    "optionalParameters": []
+  },
+  {
+    "id": "parking.start",
+    "moduleId": "m26",
+    "name": "开始泊入目标车位",
+    "tool": "parking.start",
+    "kind": "action",
+    "defaults": {
+      "space_id": "parking.space.001"
+    },
+    "targetField": null,
+    "targets": [],
+    "fields": [
+      {
+        "path": "space_id",
+        "label": "明确目标车位",
+        "type": "text",
+        "default": "parking.space.001"
+      }
+    ],
+    "candidate": false,
+    "note": "包含车辆运动请求；不能映射为普通页面打开。",
+    "optionalParameters": []
+  },
+  {
+    "id": "assisted_driving.request",
+    "moduleId": "m26",
+    "name": "提交受约束的 VLA 驾驶请求",
+    "tool": "assisted_driving.request",
+    "kind": "action",
+    "defaults": {
+      "system_id": "adas.vla",
+      "request": {
+        "kind": "advance_distance",
+        "distance_m": 15
+      }
+    },
+    "targetField": "system_id",
+    "targets": [
+      {
+        "value": "adas.vla",
+        "label": "辅助驾驶系统"
+      }
+    ],
+    "fields": [
+      {
+        "path": "request.distance_m",
+        "label": "前进距离（米）",
+        "type": "number",
+        "default": 15,
+        "integer": false
+      }
+    ],
+    "candidate": false,
+    "note": "只覆盖来源描述的请求类别；不提供底盘连续控制接口。",
+    "optionalParameters": []
+  }
+]
