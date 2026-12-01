@@ -64,10 +64,28 @@
   ],
   "deployment": {
     "github_url": "https://github.com/ZhuXicheng-whu/cockpit-command-studio",
+    "github_visibility": "public",
+    "primary_url": "https://zhuxicheng-whu.github.io/cockpit-command-studio/",
+    "primary_provider": "GitHub Pages",
+    "workflow": ".github/workflows/pages.yml",
+    "publish_directory": "dist",
+    "backup_url": "https://cockpit-command-studio-whu.shrewdearth64.chatgpt.site",
+    "backup_sync": "独立发布，不随GitHub提交自动更新",
     "vercel_url": null,
-    "status": "浏览器已确认私有仓库归属并用于上传；工具连接访问404；Vercel尚未部署"
+    "status": "仓库与两个演示站点均已公开；Vercel未部署",
+    "homepage_http_checked_on": "2026-12-01",
+    "homepage_http_status": {
+      "primary": 200,
+      "backup": 200
+    },
+    "mainland_without_vpn": "待实测；本次环境可访问不能证明所有大陆网络直连"
   },
   "artifacts": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 844,
+      "sha256": "5699cdabfffd32dffe37aaee09c254d3ccc9e5df00a80025f9eaa78d1ebfbc58"
+    },
     {
       "path": ".gitignore",
       "bytes": 73,
@@ -144,14 +162,29 @@
       "sha256": "6e94809059111429cb71a4afad71a22ff10087067517a9ad473291cb448ee6fd"
     },
     {
+      "path": "docs/工作说明.md",
+      "bytes": 2180,
+      "sha256": "ea6dbfe3932695a46765d5ef3eec954d3b57ff1fae5a8a688ddfb6c839c92f84"
+    },
+    {
+      "path": "docs/更新记录.md",
+      "bytes": 1565,
+      "sha256": "3840a27cdbc85de50651e9b61fb207c5f7359d501c72db78e39892d8bf3d6148"
+    },
+    {
+      "path": "docs/语音命令与规则映射.md",
+      "bytes": 2200,
+      "sha256": "7a8660fa9b3f7f85ae255928668fe84fdfca16b3d75fa46596b8f44b93ea01b5"
+    },
+    {
       "path": "package.json",
       "bytes": 384,
       "sha256": "c4dad57103b92248aa4d2d15406fd144fb07ff69909c40ea37f260ff257813e1"
     },
     {
       "path": "README.md",
-      "bytes": 5497,
-      "sha256": "e3788105316693ea1477ba889c289a24433339ff16b932ca2df2ecb65118959c"
+      "bytes": 7704,
+      "sha256": "103ac3fabd7b762bb9154405b37056c8e10e042cbd553e1d329be4dd766708d6"
     },
     {
       "path": "scripts/server.mjs",
@@ -185,8 +218,20 @@
     },
     {
       "path": "项目续接说明.md",
-      "bytes": 3869,
-      "sha256": "e806d89521552e73776dadb8f6549acad4b5096c2454b6301861b25c70c4a7ab"
+      "bytes": 4692,
+      "sha256": "0ad33077ac95e2e43289ff28bf4f0db199596f4045ce60fe09952ebdd83ecc52"
     }
-  ]
+  ],
+  "documentation_updated_on": "2026-12-01",
+  "artifact_manifest_scope": "当前交付文件，排除.git和本记录自身；历史检查日期保持原值",
+  "documentation_update_checks": {
+    "checked_on": "2026-12-01",
+    "node_version": "24.22.3",
+    "core_tests_passed": 12,
+    "static_check_passed": true,
+    "primary_static_files_hash_matched": 11,
+    "backup_non_html_files_hash_matched": 10,
+    "backup_html_note": "首页返回200，包含托管平台注入的Cloudflare脚本，字节不与本地原始HTML相同",
+    "full_browser_interactions_retested": false
+  }
 }
